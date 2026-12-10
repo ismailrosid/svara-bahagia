@@ -250,7 +250,7 @@ async function handleLogout() {
 
     <!-- SIDEBAR -->
     <aside
-      class="fixed lg:sticky top-0 left-0 z-50 h-screen bg-white border-r border-[#EEE5E1] flex flex-col transition-all duration-300 shrink-0"
+      class="fixed lg:sticky top-0 bottom-0 left-0 z-50 h-screen self-start bg-white border-r border-[#EEE5E1] flex flex-col transition-all duration-300 shrink-0"
       :class="[
         isSidebarCollapsed ? 'lg:w-20' : 'lg:w-68',
         isMobileDrawerOpen ? 'translate-x-0 w-72' : '-translate-x-full lg:translate-x-0',

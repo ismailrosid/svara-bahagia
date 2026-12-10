@@ -19,11 +19,11 @@
     font-family: var(--font-sans);
     background-color: #FFF8F0;
     color: #392B38;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-editorial {
