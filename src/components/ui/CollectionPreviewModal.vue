@@ -79,7 +79,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
         <div
           class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[24px] sm:rounded-[28px] bg-[#FFF8F0] border border-[#F48FB1]/30 shadow-2xl p-5 sm:p-10"
         >
-          <div class="sticky top-0 z-30 flex justify-end -mb-8 pointer-events-none">
+          <div class="sticky top-0 z-30 flex justify-end mb-2 sm:-mb-6 pointer-events-none">
             <button
               type="button"
               class="pointer-events-auto w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 border border-[#392B38]/10 shadow-md flex items-center justify-center text-[#392B38] hover:bg-[#F48FB1] hover:text-white transition-colors cursor-pointer"
