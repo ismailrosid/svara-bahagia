@@ -284,12 +284,12 @@ function removeFaq(id: string) {
   <div class="space-y-6">
     <!-- BERANDA -->
     <div v-if="section === 'homepage'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EEE5E1] pb-4">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Pengaturan Konten Beranda</h2>
           <p class="text-xs text-[#827A7C]">Mengelola teks Hero, Highlight Features, dan Banner Promo tanpa mengubah layout utama.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold hover:bg-[#292329] cursor-pointer" @click="saveHomepage">
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold hover:bg-[#292329] shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="saveHomepage">
           <Save class="w-4 h-4 text-[#E98EAD]" /><span>Simpan Perubahan</span>
         </button>
       </div>
@@ -358,12 +358,12 @@ function removeFaq(id: string) {
 
     <!-- TENTANG KAMI -->
     <div v-else-if="section === 'about'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EEE5E1] pb-4">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Pengaturan Tentang Kami</h2>
           <p class="text-xs text-[#827A7C]">Kelola narasi studio, visi, misi, dan cerita brand SVARA BAHAGIA.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold hover:bg-[#292329] cursor-pointer" @click="saveAbout">
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold hover:bg-[#292329] shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="saveAbout">
           <Save class="w-4 h-4 text-[#E98EAD]" /><span>Simpan Perubahan</span>
         </button>
       </div>
@@ -397,18 +397,18 @@ function removeFaq(id: string) {
 
     <!-- LAYANAN -->
     <div v-else-if="section === 'services'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Manajemen Layanan</h2>
           <p class="text-xs text-[#827A7C]">Tambah, ubah, dan atur status publikasi layanan studio.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewService">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewService">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Layanan</span>
         </button>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[520px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Urutan</th>
@@ -450,12 +450,12 @@ function removeFaq(id: string) {
 
     <!-- PAKET & HARGA -->
     <div v-else-if="section === 'packages'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Manajemen Paket &amp; Harga (IDR)</h2>
           <p class="text-xs text-[#827A7C]">Perubahan paket dan harga otomatis tercermin di halaman Paket &amp; Checkout publik.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewPackage">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewPackage">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Paket</span>
         </button>
       </div>
@@ -510,12 +510,12 @@ function removeFaq(id: string) {
 
     <!-- PORTFOLIO -->
     <div v-else-if="section === 'portfolio'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Manajemen Portfolio</h2>
           <p class="text-xs text-[#827A7C]">Kelola karya kreatif studio yang ditampilkan di website publik.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewPortfolio">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewPortfolio">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Portfolio</span>
         </button>
       </div>
@@ -552,12 +552,12 @@ function removeFaq(id: string) {
 
     <!-- TESTIMONI -->
     <div v-else-if="section === 'testimonials'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Manajemen Testimoni</h2>
           <p class="text-xs text-[#827A7C]">Kelola ulasan pelanggan yang ditampilkan di halaman beranda.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewTestimonial">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewTestimonial">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Testimoni</span>
         </button>
       </div>
@@ -592,12 +592,12 @@ function removeFaq(id: string) {
 
     <!-- FAQ -->
     <div v-else-if="section === 'faq'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Manajemen FAQ</h2>
           <p class="text-xs text-[#827A7C]">Kelola pertanyaan yang sering diajukan calon pelanggan.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewFaq">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewFaq">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah FAQ</span>
         </button>
       </div>
@@ -624,12 +624,12 @@ function removeFaq(id: string) {
 
     <!-- KONTAK & FOOTER -->
     <div v-else-if="section === 'contact' || section === 'footer'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EEE5E1] pb-4">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Pengaturan Kontak &amp; Footer</h2>
           <p class="text-xs text-[#827A7C]">Perbarui nomor WhatsApp, email, media sosial, dan informasi footer.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="saveContactFooter">
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="saveContactFooter">
           <Save class="w-4 h-4 text-[#E98EAD]" /><span>Simpan Perubahan</span>
         </button>
       </div>

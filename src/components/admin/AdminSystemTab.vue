@@ -95,18 +95,18 @@ function saveSettings() {
   <div class="space-y-6">
     <!-- ADMIN & PENGGUNA -->
     <div v-if="section === 'users'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Admin &amp; Pengguna</h2>
           <p class="text-xs text-[#827A7C]">Kelola akun Super Admin dan Admin Staff.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewUser">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewUser">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Admin</span>
         </button>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[580px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Nama</th>
@@ -148,12 +148,12 @@ function saveSettings() {
 
     <!-- ROLES & PERMISSIONS -->
     <div v-else-if="section === 'roles'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EEE5E1] pb-4">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Roles &amp; Permissions</h2>
           <p class="text-xs text-[#827A7C]">Super Admin memiliki akses penuh. Atur izin spesifik untuk role Admin di bawah ini.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="savePermissions">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="savePermissions">
           <ShieldCheck class="w-4 h-4 text-[#E98EAD]" /><span>Simpan Izin Admin</span>
         </button>
       </div>
@@ -180,12 +180,12 @@ function saveSettings() {
 
     <!-- PENGATURAN WEBSITE & SEO -->
     <div v-else-if="section === 'settings'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 sm:p-8 space-y-5">
-      <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#EEE5E1] pb-4">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Pengaturan Website &amp; SEO</h2>
           <p class="text-xs text-[#827A7C]">Kelola metadata SEO dan status operasional website publik.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="saveSettings">
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="saveSettings">
           <Save class="w-4 h-4 text-[#E98EAD]" /><span>Simpan Pengaturan</span>
         </button>
       </div>
@@ -209,7 +209,7 @@ function saveSettings() {
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[560px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Actor</th>

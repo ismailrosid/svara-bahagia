@@ -189,7 +189,7 @@ function statusBadgeClass(status: string) {
         </div>
 
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm">
+          <table class="w-full min-w-[560px] text-left text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
                 <th class="py-2.5 pr-3">Order ID</th>

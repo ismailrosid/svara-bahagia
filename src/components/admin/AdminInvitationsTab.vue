@@ -88,18 +88,18 @@ function saveTemplate() {
   <div class="space-y-6">
     <!-- KATEGORI UNDANGAN -->
     <div v-if="section === 'categories'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Kategori Undangan</h2>
           <p class="text-xs text-[#827A7C]">Kategori nonaktif tidak tampil di katalog publik maupun form pemesanan.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewCategory">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewCategory">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Kategori</span>
         </button>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[540px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Urutan</th>
@@ -140,12 +140,12 @@ function saveTemplate() {
 
     <!-- TEMPLATE UNDANGAN -->
     <div v-else-if="section === 'templates'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Registry Template Undangan</h2>
           <p class="text-xs text-[#827A7C]">Kelola metadata, status publikasi, dan preview template frontend terdaftar.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewTemplate">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewTemplate">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Metadata</span>
         </button>
       </div>
@@ -187,7 +187,7 @@ function saveTemplate() {
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[620px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Invitation ID</th>

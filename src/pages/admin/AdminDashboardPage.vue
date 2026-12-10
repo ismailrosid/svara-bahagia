@@ -321,26 +321,26 @@ async function handleLogout() {
     <!-- MAIN SHELL -->
     <div class="flex-1 min-w-0 flex flex-col">
       <!-- TOPBAR -->
-      <header class="sticky top-0 z-30 h-20 bg-[#FFF9F2]/90 backdrop-blur-md border-b border-[#EEE5E1] px-4 sm:px-8 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
+      <header class="sticky top-0 z-30 min-h-16 sm:min-h-20 py-2.5 bg-[#FFF9F2]/90 backdrop-blur-md border-b border-[#EEE5E1] px-4 sm:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <button
             type="button"
-            class="lg:hidden p-2 rounded-xl bg-white border border-[#EEE5E1] text-[#322633] cursor-pointer"
+            class="lg:hidden p-2 rounded-xl bg-white border border-[#EEE5E1] text-[#322633] shrink-0 cursor-pointer"
             @click="isMobileDrawerOpen = true"
           >
             <Menu class="w-5 h-5" />
           </button>
-          <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#827A7C]">
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#827A7C] truncate">
               Admin / {{ activeLabel }}
             </p>
-            <h1 class="font-serif text-xl sm:text-2xl font-bold text-[#322633]">
+            <h1 class="font-serif text-base sm:text-2xl font-bold text-[#322633] truncate leading-tight">
               {{ activeLabel }}
             </h1>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Public Website Shortcut -->
           <router-link
             to="/"
@@ -368,7 +368,7 @@ async function handleLogout() {
 
             <div
               v-if="isNotifOpen"
-              class="absolute right-0 mt-2 w-80 rounded-2xl bg-white border border-[#EEE5E1] shadow-2xl p-4 space-y-3 z-50"
+              class="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-2xl bg-white border border-[#EEE5E1] shadow-2xl p-4 space-y-3 z-50"
             >
               <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-2">
                 <p class="text-xs font-bold text-[#322633]">Notifikasi</p>

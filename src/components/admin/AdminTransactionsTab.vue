@@ -180,7 +180,7 @@ function statusClass(status: string) {
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">Order ID</th>
@@ -225,12 +225,12 @@ function statusClass(status: string) {
 
     <!-- METODE PEMBAYARAN -->
     <div v-else-if="section === 'payment-methods'" class="rounded-2xl bg-white border border-[#EEE5E1] p-6 space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="font-serif text-xl font-bold text-[#322633]">Metode Pembayaran (Manual &amp; QRIS)</h2>
           <p class="text-xs text-[#827A7C]">Metode aktif otomatis tersedia pada halaman checkout pelanggan.</p>
         </div>
-        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold cursor-pointer" @click="openNewMethod">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#322633] text-[#FFF9F2] text-xs font-semibold shrink-0 self-start sm:self-auto whitespace-nowrap cursor-pointer" @click="openNewMethod">
           <Plus class="w-4 h-4 text-[#E98EAD]" /><span>Tambah Metode</span>
         </button>
       </div>
@@ -270,7 +270,7 @@ function statusClass(status: string) {
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
+        <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#EEE5E1] text-[11px] uppercase tracking-wider text-[#827A7C]">
               <th class="py-2.5 pr-3">ID Transaksi</th>
