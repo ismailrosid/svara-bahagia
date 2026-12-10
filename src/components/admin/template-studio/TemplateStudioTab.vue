@@ -222,7 +222,7 @@ async function handleWorkspaceUpdated(updated: TemplateStudioItem, message: stri
           <div>
             <h2 class="font-serif text-2xl font-bold text-[#322633]">Template Studio</h2>
             <p class="text-xs text-[#827A7C]">
-              Kelola metadata, ambil screenshot otomatis via Playwright, edit mockup, dan publikasikan ke halaman Koleksi.
+              Kelola metadata, ambil screenshot otomatis dari emulator, edit mockup, dan publikasikan ke halaman Koleksi.
             </p>
           </div>
           <button

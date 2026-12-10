@@ -299,7 +299,7 @@ async function startScreenshotCapture() {
         } else if (latest.status === 'failed') {
           stopPolling()
           isCapturing.value = false
-          emit('error', latest.error_message || 'Playwright gagal mengambil screenshot.')
+          emit('error', latest.error_message || 'Gagal mengambil screenshot.')
         }
       } catch (err) {
         stopPolling()
@@ -513,7 +513,7 @@ onBeforeUnmount(() => {
         >
           <Loader2 v-if="isCapturing" class="w-4 h-4 animate-spin text-[#E98EAD]" />
           <Camera v-else class="w-4 h-4 text-[#E98EAD]" />
-          <span>{{ isCapturing ? 'Playwright Sedang Memotret...' : 'Ambil Screenshot Sesuai Emulator' }}</span>
+          <span>{{ isCapturing ? 'Sedang Memotret Emulator...' : 'Ambil Screenshot Sesuai Emulator' }}</span>
         </button>
 
         <!-- Job Status Banner -->
