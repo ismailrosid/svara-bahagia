@@ -33,7 +33,7 @@ const selectedCollection = ref<InvitationCollection | null>(null)
 const selectedPortfolio = ref<PortfolioItem | null>(null)
 
 const { prefersReducedMotion } = useReducedMotion()
-const { isLoaded, loadPublicContent } = usePublicContent()
+const { collections, isLoaded, loadPublicContent } = usePublicContent()
 let gsapCtx: gsap.Context | null = null
 
 const handleExploreCategory = (category: EventCategory) => {
@@ -57,6 +57,19 @@ const handleStartFromPortfolio = (category: PortfolioItem['category']) => {
 onMounted(async () => {
   await loadPublicContent()
   await nextTick()
+
+  try {
+    const reopenId = sessionStorage.getItem('svara_reopen_preview')
+    if (reopenId) {
+      sessionStorage.removeItem('svara_reopen_preview')
+      const matched = collections.value.find((c) => c.id === reopenId)
+      if (matched) {
+        selectedCollection.value = matched
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
 
   if (prefersReducedMotion.value || !pageRef.value) return
 

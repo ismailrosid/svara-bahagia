@@ -48,6 +48,17 @@ function handleSliderScroll() {
   activeSlide.value = Math.round(el.scrollLeft / el.clientWidth)
 }
 
+function handleDemoLiveClick() {
+  if (props.item?.id) {
+    try {
+      sessionStorage.setItem('svara_reopen_preview', props.item.id)
+    } catch {
+      // ignore storage errors
+    }
+  }
+  emit('close')
+}
+
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && props.item) {
     emit('close')
@@ -249,7 +260,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
                   v-if="item.previewRoute"
                   :to="item.previewRoute"
                   class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full border border-[#392B38]/20 text-[#392B38] text-xs sm:text-sm font-medium whitespace-nowrap hover:bg-white transition-colors"
-                  @click="emit('close')"
+                  @click="handleDemoLiveClick"
                 >
                   <span>Demo Live</span>
                   <ExternalLink class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
