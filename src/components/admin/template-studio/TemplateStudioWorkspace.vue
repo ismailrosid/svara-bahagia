@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { domToCanvas } from 'modern-screenshot'
 import {
   ArrowLeft,
   Camera,
@@ -183,10 +184,90 @@ function attachIframeScrollListener() {
   }
 }
 
+async function captureEmulatorInBrowser(): Promise<File> {
+  const iframe = previewIframeRef.value
+  const win = iframe?.contentWindow
+  const doc = win?.document
+  const target = doc?.documentElement || doc?.body
+  if (!win || !doc || !target) {
+    throw new Error('Emulator belum siap untuk di-capture.')
+  }
+
+  const scrollY = Math.max(0, Math.round(win.scrollY || 0))
+  const scale = 2
+  const captureHeight = Math.max(EMULATOR_HEIGHT, scrollY + EMULATOR_HEIGHT)
+
+  const fullCanvas = await domToCanvas(target, {
+    width: EMULATOR_WIDTH,
+    height: captureHeight,
+    scale,
+    backgroundColor: '#FFF9F2',
+    fetch: {
+      requestInit: { mode: 'cors' },
+    },
+  })
+
+  const outCanvas = document.createElement('canvas')
+  outCanvas.width = EMULATOR_WIDTH * scale
+  outCanvas.height = EMULATOR_HEIGHT * scale
+  const ctx = outCanvas.getContext('2d')
+  if (!ctx) {
+    throw new Error('Canvas 2D context tidak tersedia.')
+  }
+
+  ctx.drawImage(
+    fullCanvas,
+    0,
+    scrollY * scale,
+    EMULATOR_WIDTH * scale,
+    EMULATOR_HEIGHT * scale,
+    0,
+    0,
+    EMULATOR_WIDTH * scale,
+    EMULATOR_HEIGHT * scale
+  )
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    outCanvas.toBlob((b) => resolve(b), 'image/webp', 0.92)
+  )
+  if (!blob) {
+    throw new Error('Gagal mengonversi hasil capture ke gambar.')
+  }
+
+  return new File([blob], `${localTpl.value.slug || 'template'}-capture.webp`, {
+    type: 'image/webp',
+  })
+}
+
 async function startScreenshotCapture() {
   isCapturing.value = true
   activeJob.value = null
   stopPolling()
+
+  try {
+    const capturedFile = await captureEmulatorInBrowser()
+    const uploadedAsset = await templateStudioService.uploadAsset(
+      localTpl.value.id,
+      capturedFile,
+      'original_screenshot',
+      viewport.value,
+      true
+    )
+    const refreshed = await templateStudioService.getTemplate(localTpl.value.id)
+    localTpl.value = refreshed
+    selectedSourceAsset.value =
+      refreshed.assets.find((a) => a.id === uploadedAsset.id) ||
+      refreshed.assets.find((a) => a.asset_type === 'original_screenshot') ||
+      refreshed.assets[0] ||
+      null
+    rightTab.value = 'assets'
+    isCapturing.value = false
+    emit('updated', refreshed, 'Screenshot berhasil diambil dari emulator!')
+    return
+  } catch (browserErr) {
+    // Fallback to server-side Playwright if browser capture fails (e.g. local dev)
+    console.warn('[TemplateStudio] Browser capture fallback:', browserErr)
+  }
 
   const { scrollY, coverAlreadyOpened } = readEmulatorState()
 
