@@ -42,7 +42,8 @@ class PublicApiController extends Controller
 
         $assetsByTemplate = DB::table('template_assets')
             ->orderByDesc('is_primary')
-            ->orderByDesc('id')
+            ->orderBy('created_at')
+            ->orderBy('id')
             ->get()
             ->groupBy('template_id');
 

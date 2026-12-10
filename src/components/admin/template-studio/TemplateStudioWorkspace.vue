@@ -245,13 +245,14 @@ async function startScreenshotCapture() {
   stopPolling()
 
   try {
+    const isFirstAsset = localTpl.value.assets.length === 0
     const capturedFile = await captureEmulatorInBrowser()
     const uploadedAsset = await templateStudioService.uploadAsset(
       localTpl.value.id,
       capturedFile,
       'original_screenshot',
       viewport.value,
-      true
+      isFirstAsset
     )
     const refreshed = await templateStudioService.getTemplate(localTpl.value.id)
     localTpl.value = refreshed

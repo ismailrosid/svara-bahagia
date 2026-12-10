@@ -45,7 +45,7 @@ class InvitationTemplate extends Model
 
     public function assets(): HasMany
     {
-        return $this->hasMany(TemplateAsset::class, 'template_id')->orderByDesc('created_at');
+        return $this->hasMany(TemplateAsset::class, 'template_id')->orderBy('created_at')->orderBy('id');
     }
 
     public function screenshotJobs(): HasMany

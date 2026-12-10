@@ -408,7 +408,13 @@ class TemplateStudioController extends Controller
         $absPath = Storage::disk('public')->path($relPath);
         $imgInfo = @getimagesize($absPath);
 
-        $isPrimary = (bool) ($validated['is_primary'] ?? ($validated['asset_type'] === 'catalogue_thumbnail'));
+        $hasExistingPrimary = TemplateAsset::where('template_id', $tpl->id)
+            ->where('is_primary', true)
+            ->exists();
+
+        $isPrimary = $request->has('is_primary')
+            ? $request->boolean('is_primary')
+            : (!$hasExistingPrimary || $validated['asset_type'] === 'catalogue_thumbnail');
 
         $asset = DB::transaction(function () use ($tpl, $validated, $relPath, $file, $imgInfo, $isPrimary, $request) {
             if ($isPrimary) {
