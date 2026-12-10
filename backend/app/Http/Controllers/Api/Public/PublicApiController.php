@@ -40,19 +40,42 @@ class PublicApiController extends Controller
             ->orderBy('id')
             ->get();
 
+        $assetsByTemplate = DB::table('template_assets')
+            ->orderByDesc('is_primary')
+            ->orderByDesc('id')
+            ->get()
+            ->groupBy('template_id');
+
         $templates = DB::table('invitation_templates')
             ->whereNull('deleted_at')
             ->where('status', 'published')
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get()
-            ->map(function ($tpl) {
-                $catalogueUrl = !empty($tpl->catalogue_thumbnail_path)
-                    ? url('/api/public/media/' . ltrim($tpl->catalogue_thumbnail_path, '/'))
+            ->map(function ($tpl) use ($assetsByTemplate) {
+                $tplAssets = $assetsByTemplate->get($tpl->id, collect());
+                $fallbackPath = $tplAssets->first()?->file_path;
+                $effectivePath = !empty($tpl->catalogue_thumbnail_path)
+                    ? $tpl->catalogue_thumbnail_path
+                    : $fallbackPath;
+
+                $catalogueUrl = !empty($effectivePath)
+                    ? url('/api/public/media/' . ltrim($effectivePath, '/'))
                     : $tpl->thumbnail;
+
+                $galleryUrls = $tplAssets
+                    ->map(fn ($a) => url('/api/public/media/' . ltrim($a->file_path, '/')))
+                    ->values()
+                    ->all();
+
+                if ($catalogueUrl && !in_array($catalogueUrl, $galleryUrls, true)) {
+                    array_unshift($galleryUrls, $catalogueUrl);
+                }
+
                 $tpl->is_featured = (bool) $tpl->is_featured;
                 $tpl->catalogue_thumbnail_url = $catalogueUrl;
                 $tpl->thumbnail = $catalogueUrl;
+                $tpl->gallery_urls = $galleryUrls;
                 $tpl->template_type = $tpl->template_type ?: ($tpl->tier ?: 'free');
                 $tpl->price = (int) ($tpl->price ?? 0);
                 return $tpl;

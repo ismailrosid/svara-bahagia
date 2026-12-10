@@ -66,6 +66,7 @@ interface BootstrapPayload {
     badge?: string | null
     preview_url?: string
     catalogue_thumbnail_url?: string | null
+    gallery_urls?: string[]
   }>
 }
 
@@ -229,6 +230,11 @@ export async function loadPublicContent(force = false): Promise<void> {
           mockupStyle: 'floral',
           description: tpl.description || 'Desain undangan digital elegan dari SVARA BAHAGIA.',
           thumbnailUrl: tpl.catalogue_thumbnail_url || null,
+          galleryUrls: Array.isArray(tpl.gallery_urls)
+            ? tpl.gallery_urls
+            : tpl.catalogue_thumbnail_url
+            ? [tpl.catalogue_thumbnail_url]
+            : [],
           previewRoute: tpl.preview_url || `/template-preview/${tpl.slug}`,
         }))
       }

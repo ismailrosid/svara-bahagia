@@ -37,6 +37,7 @@ export interface InvitationCollection {
   mockupStyle: 'floral' | 'festive' | 'minimal' | 'royal' | 'playful' | 'botanical'
   description: string
   thumbnailUrl?: string | null
+  galleryUrls?: string[]
   previewRoute?: string
 }
 
