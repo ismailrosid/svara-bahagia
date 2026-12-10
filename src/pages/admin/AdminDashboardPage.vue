@@ -368,7 +368,7 @@ async function handleLogout() {
 
             <div
               v-if="isNotifOpen"
-              class="absolute right-0 mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-2xl bg-white border border-[#EEE5E1] shadow-2xl p-4 space-y-3 z-50"
+              class="fixed inset-x-4 top-[4.5rem] sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80 rounded-2xl bg-white border border-[#EEE5E1] shadow-2xl p-4 space-y-3 z-50"
             >
               <div class="flex items-center justify-between border-b border-[#EEE5E1] pb-2">
                 <p class="text-xs font-bold text-[#322633]">Notifikasi</p>
