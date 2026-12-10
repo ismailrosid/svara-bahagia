@@ -17,7 +17,7 @@ onMounted(() => {
 <template>
   <section
     id="home"
-    class="relative min-h-[92vh] lg:min-h-screen pt-28 sm:pt-32 lg:pt-32 pb-16 sm:pb-20 lg:pb-8 overflow-hidden flex items-center"
+    class="relative min-h-svh pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-8 overflow-hidden flex items-center"
   >
     <!-- Soft Pastel Gradient & Organic Background Shapes -->
     <div
@@ -41,7 +41,7 @@ onMounted(() => {
     <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         <!-- Left: Editorial Headline & CTAs -->
-        <div class="lg:col-span-6 space-y-4 sm:space-y-6 text-center lg:text-left">
+        <div class="lg:col-span-6 min-h-[calc(100svh-6.5rem)] lg:min-h-0 flex flex-col justify-center items-center lg:block space-y-4 sm:space-y-6 text-center lg:text-left">
           <div
             class="hero-stagger inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/85 border border-[#F48FB1]/40 shadow-xs text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#392B38]"
           >
