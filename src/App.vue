@@ -9,14 +9,9 @@ const route = useRoute()
 const router = useRouter()
 const isStandalone = computed(() => Boolean(route.meta.standaloneLayout))
 
-const isEmbedded = computed(() => {
-  if (route.query.embed === '1' || route.query.screenshot === '1') return true
-  try {
-    return window.self !== window.top
-  } catch {
-    return true
-  }
-})
+const isEmbedded = computed(
+  () => route.query.embed === '1' || route.query.screenshot === '1'
+)
 
 const showDemoBackButton = computed(
   () =>
@@ -49,7 +44,7 @@ const openInquiry = (payload?: { category?: string; design?: string }) => {
     <button
       v-if="showDemoBackButton"
       type="button"
-      class="fixed top-3.5 left-3.5 z-[70] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#392B38]/12 text-[#392B38] text-xs font-semibold shadow-sm hover:bg-[#392B38] hover:text-[#FFF8F0] transition-colors cursor-pointer"
+      class="fixed top-3.5 left-3.5 z-[999] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#392B38]/15 text-[#392B38] text-xs font-semibold shadow-md hover:bg-[#392B38] hover:text-[#FFF8F0] transition-colors cursor-pointer"
       @click="handleDemoBack"
     >
       <ArrowLeft class="w-3.5 h-3.5" />
