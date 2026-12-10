@@ -41,16 +41,16 @@ onMounted(() => {
     <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         <!-- Left: Editorial Headline & CTAs -->
-        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <div class="lg:col-span-6 space-y-4 sm:space-y-6 text-center lg:text-left">
           <div
-            class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-[#F48FB1]/40 shadow-xs text-xs font-semibold tracking-widest uppercase text-[#392B38]"
+            class="hero-stagger inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/85 border border-[#F48FB1]/40 shadow-xs text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#392B38]"
           >
             <Sparkles class="w-3.5 h-3.5 text-[#F48FB1]" />
             {{ homepage.hero_eyebrow }}
           </div>
 
           <h1
-            class="hero-stagger font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[60px] font-bold text-[#392B38] leading-[1.08] tracking-tight"
+            class="hero-stagger font-serif text-[32px] sm:text-5xl lg:text-6xl xl:text-[60px] font-bold text-[#392B38] leading-[1.1] sm:leading-[1.08] tracking-tight"
           >
             {{ homepage.hero_headline }}
             <span class="relative inline-block text-[#392B38]">
@@ -62,17 +62,17 @@ onMounted(() => {
           </h1>
 
           <p
-            class="hero-stagger text-base sm:text-lg text-[#806B77] max-w-xl mx-auto lg:mx-0 leading-relaxed"
+            class="hero-stagger text-sm sm:text-lg text-[#806B77] max-w-xl mx-auto lg:mx-0 leading-relaxed"
           >
             {{ homepage.hero_description }}
           </p>
 
           <div
-            class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2"
+            class="hero-stagger flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2"
           >
             <a
               :href="homepage.hero_primary_cta_url || '#collections'"
-              class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#392B38] text-[#FFF8F0] text-sm sm:text-base font-semibold hover:bg-[#F48FB1] hover:text-[#392B38] transition-all duration-300 shadow-studio hover:shadow-studio-hover"
+              class="inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-4 rounded-full bg-[#392B38] text-[#FFF8F0] text-sm sm:text-base font-semibold hover:bg-[#F48FB1] hover:text-[#392B38] transition-all duration-300 shadow-studio hover:shadow-studio-hover"
             >
               {{ homepage.hero_primary_cta_label }}
               <ArrowRight class="w-4 h-4" />
@@ -80,7 +80,7 @@ onMounted(() => {
 
             <button
               type="button"
-              class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white/90 border border-[#392B38]/15 text-[#392B38] text-sm sm:text-base font-semibold hover:border-[#F48FB1] hover:bg-[#FFF0F5] transition-all duration-300 shadow-xs cursor-pointer"
+              class="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-4 rounded-full bg-white/90 border border-[#392B38]/15 text-[#392B38] text-sm sm:text-base font-semibold hover:border-[#F48FB1] hover:bg-[#FFF0F5] transition-all duration-300 shadow-xs cursor-pointer"
               @click="emit('openInquiry')"
             >
               <MessageCircle class="w-4 h-4 text-[#F48FB1]" />
@@ -90,7 +90,7 @@ onMounted(() => {
 
           <!-- Studio Highlights -->
           <div
-            class="hero-stagger pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-[#806B77]"
+            class="hero-stagger pt-2 sm:pt-4 pb-3 sm:pb-0 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 sm:gap-6 text-xs sm:text-sm text-[#806B77]"
           >
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-[#F48FB1]" />
