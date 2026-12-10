@@ -520,8 +520,12 @@ class TemplateStudioController extends Controller
 
     private function formatTemplate(InvitationTemplate $tpl, bool $withJobs = false): array
     {
-        $catalogueUrl = $tpl->catalogue_thumbnail_path
-            ? url('/api/public/media/' . ltrim($tpl->catalogue_thumbnail_path, '/'))
+        $fallbackAsset = $tpl->relationLoaded('assets')
+            ? ($tpl->assets->firstWhere('is_primary', true) ?? $tpl->assets->first())
+            : null;
+        $effectivePath = $tpl->catalogue_thumbnail_path ?: $fallbackAsset?->file_path;
+        $catalogueUrl = $effectivePath
+            ? url('/api/public/media/' . ltrim($effectivePath, '/'))
             : $tpl->thumbnail;
 
         $data = [
