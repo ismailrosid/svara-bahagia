@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rose-pink: #F48FB1;
+  --color-peach-coral: #FFAB91;
+  --color-butter-yellow: #FFE082;
+  --color-lavender: #C7B9F5;
+  --color-mint-green: #B8E0D2;
+  --color-warm-cream: #FFF8F0;
+  --color-deep-plum: #392B38;
+  --color-secondary-text: #806B77;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8F0;
+    color: #392B38;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Soft studio shadows & organic shapes */
+.shadow-studio {
+  box-shadow: 0 18px 45px -15px rgba(57, 43, 56, 0.12), 0 4px 14px -4px rgba(244, 143, 177, 0.18);
+}
+
+.shadow-studio-hover {
+  box-shadow: 0 26px 55px -16px rgba(57, 43, 56, 0.18), 0 8px 22px -6px rgba(244, 143, 177, 0.28);
+}
+
+/* Marquee continuous animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle floating CSS keyframe for lightweight decorative elements */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-gentle 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-gentle,
+  .animate-float-slow {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
