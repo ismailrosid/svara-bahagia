@@ -430,11 +430,16 @@ class TemplateStudioController extends Controller
                 'created_by' => $request->user()?->id,
             ]);
 
-            if ($validated['asset_type'] === 'catalogue_thumbnail' && $isPrimary) {
+            $hasDedicatedThumbnail = TemplateAsset::where('template_id', $tpl->id)
+                ->where('asset_type', 'catalogue_thumbnail')
+                ->exists();
+
+            if ($isPrimary && ($validated['asset_type'] === 'catalogue_thumbnail' || !$hasDedicatedThumbnail)) {
                 $publicUrl = url('/api/public/media/' . ltrim($relPath, '/'));
                 $tpl->update([
                     'catalogue_thumbnail_path' => $relPath,
                     'thumbnail' => $publicUrl,
+                    'last_screenshot_at' => now(),
                     'updated_by' => $request->user()?->id,
                 ]);
             }
