@@ -591,8 +591,8 @@ onBeforeUnmount(() => {
               class="rounded-2xl border p-3.5 space-y-3 transition-colors"
               :class="asset.is_primary ? 'border-[#399B79] bg-[#399B79]/5' : 'border-[#EEE5E1] bg-[#FFF9F2]/50'"
             >
-              <div class="aspect-[3/4] rounded-xl overflow-hidden bg-white border border-[#EEE5E1] flex items-center justify-center">
-                <img :src="asset.url" :alt="asset.asset_type" class="w-full h-full object-contain" />
+              <div class="w-full max-w-[215px] mx-auto aspect-[390/760] rounded-2xl overflow-hidden bg-white border border-[#EEE5E1] flex items-center justify-center">
+                <img :src="asset.url" :alt="asset.asset_type" class="w-full h-full object-cover object-top" />
               </div>
 
               <div class="space-y-1">
