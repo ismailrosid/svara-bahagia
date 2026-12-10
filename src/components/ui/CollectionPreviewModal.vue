@@ -236,28 +236,28 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
                 </ul>
               </div>
 
-              <div class="pt-3 flex flex-wrap gap-3">
+              <div class="pt-3 flex flex-wrap gap-2.5 sm:gap-3">
                 <button
                   type="button"
-                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#F48FB1] text-[#392B38] font-semibold hover:bg-[#392B38] hover:text-white transition-all shadow-studio cursor-pointer"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-[#F48FB1] text-[#392B38] text-xs sm:text-sm font-semibold whitespace-nowrap hover:bg-[#392B38] hover:text-white transition-all shadow-studio cursor-pointer"
                   @click="emit('selectForOrder', item)"
                 >
-                  Gunakan Desain Ini
-                  <ArrowRight class="w-4 h-4" />
+                  <span>Gunakan Desain Ini</span>
+                  <ArrowRight class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <router-link
                   v-if="item.previewRoute"
                   :to="item.previewRoute"
-                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-[#392B38]/20 text-[#392B38] font-medium hover:bg-white transition-colors"
+                  class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full border border-[#392B38]/20 text-[#392B38] text-xs sm:text-sm font-medium whitespace-nowrap hover:bg-white transition-colors"
                   @click="emit('close')"
                 >
                   <span>Demo Live</span>
-                  <ExternalLink class="w-4 h-4" />
+                  <ExternalLink class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </router-link>
                 <button
                   v-else
                   type="button"
-                  class="px-6 py-3.5 rounded-full border border-[#392B38]/20 text-[#392B38] font-medium hover:bg-white transition-colors cursor-pointer"
+                  class="px-4 py-2.5 sm:px-6 sm:py-3.5 rounded-full border border-[#392B38]/20 text-[#392B38] text-xs sm:text-sm font-medium whitespace-nowrap hover:bg-white transition-colors cursor-pointer"
                   @click="emit('close')"
                 >
                   Lihat Koleksi Lain
