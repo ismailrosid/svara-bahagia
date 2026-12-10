@@ -193,11 +193,15 @@ async function captureEmulatorInBrowser(): Promise<File> {
     throw new Error('Emulator belum siap untuk di-capture.')
   }
 
+  if (doc.fonts?.ready) {
+    await doc.fonts.ready
+  }
+
   const scrollY = Math.max(0, Math.round(win.scrollY || 0))
   const scale = 2
   const captureHeight = Math.max(EMULATOR_HEIGHT, scrollY + EMULATOR_HEIGHT)
 
-  const fullCanvas = await domToCanvas(target, {
+  const fullCanvas = await domToCanvas(doc.body || target, {
     width: EMULATOR_WIDTH,
     height: captureHeight,
     scale,

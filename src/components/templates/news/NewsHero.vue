@@ -20,7 +20,7 @@ defineProps<{
 
       <!-- Expressive Editorial Title -->
       <div class="news-hero-stagger text-center space-y-3 py-2">
-        <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-[#1A1817] leading-none">
+        <h1 class="font-serif text-4xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-[#1A1817] leading-[1.1]">
           {{ invitation.bride.nickname }}
           <span class="italic font-normal text-[#C78D94] mx-2">&amp;</span>
           {{ invitation.groom.nickname }}
