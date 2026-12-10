@@ -206,6 +206,13 @@ async function captureEmulatorInBrowser(): Promise<File> {
     height: captureHeight,
     scale,
     backgroundColor: '#FFF9F2',
+    font: {
+      preferredFormat: 'woff2',
+    },
+    features: {
+      copyScrollbar: false,
+      restoreScrollPosition: true,
+    },
     fetch: {
       requestInit: { mode: 'cors' },
     },
