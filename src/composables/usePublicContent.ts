@@ -108,6 +108,44 @@ const emptyContactFooter: AdminContactFooterContent = {
   copyright_text: '',
 }
 
+const TEMPLATE_PALETTES: Record<string, [string, string, string]> = {
+  mulyo: ['#7A9173', '#FAF6EE', '#4A3B32'],
+  timeless_romance: ['#D8A39D', '#FAF5EE', '#4E3936'],
+  news: ['#7F8C78', '#F9F7F2', '#1C1B1A'],
+  garden_jam: ['#86A778', '#FFF8EC', '#26422C'],
+  a_garden_we_knew: ['#8B997C', '#FBF7EE', '#54463A'],
+  bolon_2: ['#8E2424', '#FAF3E7', '#231D1B'],
+  roxane: ['#D8B8B2', '#F9F8F6', '#212020'],
+  tegel: ['#C76B4C', '#FAF2E4', '#1F5C5E'],
+  mountains: ['#6F8776', '#F6F7F4', '#38423B'],
+  rupa_bali: ['#C4A46A', '#F9F5EC', '#2B2927'],
+  keshiki: ['#E2A8B2', '#FAF6EE', '#343633'],
+  letters_in_bloom: ['#D99B9B', '#FAF5EF', '#5E2430'],
+  seomra: ['#A99B8B', '#F8F7F3', '#171717'],
+  whispering_dawn: ['#A7B19A', '#FAF6EF', '#59634F'],
+  the_promise: ['#D8A7A7', '#FBF7F0', '#5A433E'],
+  our_beginning: ['#A99B8B', '#F9F8F6', '#292929'],
+  family_gathering: ['#C76D53', '#FAF2E6', '#5C4332'],
+  happy_little_day: ['#F48FB1', '#FFF8F0', '#81D4FA'],
+  birthday_bash: ['#8E2DE2', '#121329', '#FF4081'],
+  golden_moments: ['#C9A66B', '#FAF5EC', '#2A231E'],
+  little_muslim: ['#88C9B0', '#FAF8F0', '#2E5A4C'],
+  barakah_moment: ['#235D47', '#FAF6EE', '#C8A464'],
+  festive_family: ['#C76D53', '#FAF2E6', '#6D7A4C'],
+  little_blessing: ['#A7D8DE', '#FFF8F3', '#F4B6C2'],
+  barakah_of_life: ['#8B9E82', '#FAF6EE', '#C8A464'],
+  warm_family_moments: ['#C97A63', '#FAF2E6', '#6D7A4C'],
+}
+
+function getTemplatePalette(
+  registryKey: string | null | undefined,
+  slug: string | undefined,
+  fallbackAccent: string
+): [string, string, string] {
+  const normalizedKey = (registryKey || slug || '').toLowerCase().replace(/-/g, '_')
+  return TEMPLATE_PALETTES[normalizedKey] || [fallbackAccent, '#FFF8F0', '#392B38']
+}
+
 const homepage = ref<AdminHomepageContent>(
   apiConfig.useMock ? JSON.parse(JSON.stringify(INITIAL_HOMEPAGE_CONTENT)) : emptyHomepage
 )
@@ -214,11 +252,11 @@ export async function loadPublicContent(force = false): Promise<void> {
           coupleOrHost: tpl.name,
           eventDate: '2026',
           venue: 'SVARA BAHAGIA Studio',
-          themePalette: [
-            SERVICE_ACCENTS[idx % SERVICE_ACCENTS.length],
-            '#FFF8F0',
-            '#392B38',
-          ],
+          themePalette: getTemplatePalette(
+            tpl.registry_key,
+            tpl.slug,
+            SERVICE_ACCENTS[idx % SERVICE_ACCENTS.length]
+          ),
           badge: tpl.badge || (tpl.template_type === 'premium' ? 'Premium' : 'Free'),
           priceLabel:
             tpl.price && tpl.price > 0
