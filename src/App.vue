@@ -19,7 +19,10 @@ const isEmbedded = computed(() => {
 })
 
 const showDemoBackButton = computed(
-  () => isStandalone.value && route.path.startsWith('/invitation/') && !isEmbedded.value
+  () =>
+    isStandalone.value &&
+    (route.path.startsWith('/invitation/') || route.path.startsWith('/template-preview/')) &&
+    !isEmbedded.value
 )
 
 function handleDemoBack() {

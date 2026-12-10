@@ -33,14 +33,6 @@ onUnmounted(() => {
 
 <template>
   <div :class="{ 'svara-screenshot-capture': isScreenshotMode }" class="min-h-screen relative">
-    <!-- Subtle Preview Badge (hidden in emulator embed & screenshot capture) -->
-    <div
-      v-if="!isScreenshotMode && !isEmbedMode && entry"
-      class="fixed top-3 left-3 z-[90] px-3 py-1.5 rounded-full bg-[#322633]/85 text-[#FFF9F2] text-[11px] font-semibold backdrop-blur-xs shadow-md pointer-events-none"
-    >
-      Preview Mode • {{ entry.label }} ({{ sampleFixture.primaryNames }})
-    </div>
-
     <component :is="entry.component" v-if="entry" />
 
     <div
