@@ -352,7 +352,32 @@ class PublicApiController extends Controller
 
     public function createOrder(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        $categoryName = $request->input('event_category_name')
+            ?? $request->input('event.event_category_name');
+        if (!$categoryName && $request->filled('event.event_category_id')) {
+            $cat = DB::table('invitation_categories')
+                ->where('id', $request->input('event.event_category_id'))
+                ->first();
+            $categoryName = $cat?->name;
+        }
+
+        $normalized = [
+            'package_id' => $request->input('package_id') ?? $request->input('package_slug'),
+            'payment_method_code' => $request->input('payment_method_code'),
+            'template_name' => $request->input('template_name')
+                ?? $request->input('event.preferred_design')
+                ?? 'Mulyo',
+            'customer_name' => $request->input('customer_name') ?? $request->input('customer.full_name'),
+            'customer_email' => $request->input('customer_email') ?? $request->input('customer.email'),
+            'customer_whatsapp' => $request->input('customer_whatsapp') ?? $request->input('customer.whatsapp'),
+            'event_category_name' => $categoryName,
+            'event_name' => $request->input('event_name') ?? $request->input('event.event_name'),
+            'event_date' => $request->input('event_date') ?? $request->input('event.event_date'),
+            'event_location' => $request->input('event_location') ?? $request->input('event.event_location'),
+            'notes' => $request->input('notes') ?? $request->input('event.notes'),
+        ];
+
+        $validated = validator($normalized, [
             'package_id' => ['required'],
             'payment_method_code' => ['nullable', 'string', 'max:100'],
             'template_name' => ['nullable', 'string', 'max:255'],
@@ -364,7 +389,10 @@ class PublicApiController extends Controller
             'event_date' => ['required', 'string', 'max:100'],
             'event_location' => ['required', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:2000'],
-        ]);
+        ], [
+            'required' => 'Kolom :attribute wajib diisi.',
+            'email' => 'Format :attribute tidak valid.',
+        ])->validate();
 
         // Always lookup package & compute pricing on the backend
         $pkg = DB::table('packages')
@@ -382,7 +410,7 @@ class PublicApiController extends Controller
         $method = null;
         if (!empty($validated['payment_method_code'])) {
             $method = DB::table('payment_methods')
-                ->where('code', strtoupper($validated['payment_method_code']))
+                ->whereRaw('LOWER(code) = ?', [strtolower($validated['payment_method_code'])])
                 ->where('is_active', true)
                 ->first();
         }
@@ -486,7 +514,7 @@ class PublicApiController extends Controller
         ]);
 
         $method = DB::table('payment_methods')
-            ->where('code', strtoupper($validated['payment_method_code']))
+            ->whereRaw('LOWER(code) = ?', [strtolower($validated['payment_method_code'])])
             ->where('is_active', true)
             ->first();
 
